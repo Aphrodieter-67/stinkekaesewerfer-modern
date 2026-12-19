@@ -6,12 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Stinkekäse HD">
+<meta name="apple-mobile-web-app-title" content="Käse Modern">
 <meta name="theme-color" content="#fbfdff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>Wer ist der gemeine Stinkekäsewerfer? – Realistisch</title>
+<title>Wer ist der gemeine Stinkekäsewerfer? – Modern</title>
 <style>
 :root{color-scheme:light;--bg:#fbfdff;--line:#d6e4f5;--ink:#1d3a8a;--soft:#5b6b8c;--card:#fff;--yel:#ffcc2e;--red:#d9302a;--ok:#1f8a4c;--org:#ff9f1c;--grn:#1f9a48;--blu:#2563d9;--pink:#ff5fa2;--sky:#2ec4e6}
 *{box-sizing:border-box;min-width:0}
@@ -23,6 +23,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- Menü ---------- */
+.backlink{display:inline-flex;align-items:center;min-height:40px;padding:4px 16px;margin:0 0 8px;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 3px 0 var(--ink)}
+.backlink:active{translate:0 2px;box-shadow:0 1px 0 var(--ink)}
 #menu{max-width:860px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
 h1{font-size:clamp(28px,7vw,46px);line-height:1.08;margin:0}
@@ -94,11 +96,12 @@ h1{font-size:clamp(28px,7vw,46px);line-height:1.08;margin:0}
 <body>
 
 <div id="menu">
+<a class="backlink" href="/">‹ Alle Apps</a>
 <header>
 <h1 aria-label="Wer ist der gemeine Stinkekäsewerfer?"><span style="color:var(--red)">Wer</span> <span style="color:var(--org)">ist</span> <span style="color:var(--grn)">der</span> <span style="color:var(--blu)">gemeine</span> <span style="color:#d4a000">Stinke</span><span style="color:var(--pink)">käse</span><span style="color:var(--grn)">werfer</span>?</h1>
 <div class="score"><button class="snd" aria-label="Ton ausschalten">🔊</button><span>Punkte</span><b id="pts">0</b></div>
 </header>
-<p class="note" style="font-size:15px;margin:0 0 12px">✨ <b>Realistische Version</b> · <a href="/stinkekaesewerfer/" style="color:inherit">zur bunten Version</a></p>
+<p class="note" style="font-size:15px;margin:0 0 12px">✨ <b>Moderne Version</b> · <a href="/stinkekaesewerfer/" style="color:inherit">zur bunten Version</a></p>
 <div class="owl">
 <svg viewBox="0 0 64 72" aria-hidden="true"><ellipse cx="32" cy="42" rx="26" ry="28" fill="#8a5a2b"/><ellipse cx="32" cy="50" rx="16" ry="18" fill="#e8c89a"/><path d="M8 20 L16 4 L24 18Z M56 20 L48 4 L40 18Z" fill="#8a5a2b"/><circle cx="21" cy="30" r="11" fill="#fff"/><circle cx="43" cy="30" r="11" fill="#fff"/><circle cx="22" cy="31" r="5" fill="#1d2a4a"/><circle cx="42" cy="31" r="5" fill="#1d2a4a"/><path d="M28 38 L32 46 L36 38Z" fill="#ffb21e"/></svg>
 <div class="bub">Hilfe, Sheriff! Eines von 9 Kindern wirft heimlich mit Stinkekäse. Finde es und spritz es mit deiner Wasserpistole nass – aber lass dich nicht selbst erwischen!</div>
@@ -527,7 +530,7 @@ function makeKid(e){
   const hm=S('#7a5030',{roughness:.8});const pts=[];for(let k=0;k<=12;k++){const t=k/12;pts.push(new THREE.Vector2(8+t*12,Math.pow(t,2)*4))}const brim=mesh(new THREE.LatheGeometry(pts,28),new THREE.MeshStandardMaterial({color:'#7a5030',roughness:.8,side:THREE.DoubleSide}),0,7.5,0);brim.scale.set(1,1,.86);head.add(brim);
   const cr=cyl(8.2,9.6,11,'',0,13.5,0,24,hm);head.add(cr);head.add(cyl(9.7,9.7,2.2,'',0,9,0,24,S('#3a2414')));const dent=sph(7.5,'',0,18.5,0,hm);dent.scale.y=.45;head.add(dent);
   // Wasserpistole in der linken Hand
-  const gun=new THREE.Group();gun.position.set(0,-28,2);gun.rotation.x=Math.PI/2;const pl=S('#2f8fd8',{roughness:.35}),pl2=S('#f08a2a',{roughness:.35});gun.add(mesh(new THREE.CapsuleGeometry(3,10,4,10),pl,0,0,4));gun.children[0].rotation.x=Math.PI/2;gun.add(cyl(1.2,1.2,8,'',0,0,15,8,pl2));gun.children[1].rotation.x=Math.PI/2;gun.add(cap(1.8,5,'',0,-5,0,pl2));gun.add(cyl(3.2,3.2,7,'',0,5,1,12,S('#9ad4f0',{transparent:true,opacity:.7,roughness:.05})));armL.add(gun);e.gun=gun}
+  const gun=new THREE.Group();gun.position.set(0,-28,2);gun.rotation.x=Math.PI/2;const pl=S('#2f8fd8',{roughness:.35}),pl2=S('#f08a2a',{roughness:.35});gun.add(mesh(new THREE.CapsuleGeometry(3,10,4,10),pl,0,0,4));gun.children[0].rotation.x=Math.PI/2;gun.add(cyl(1.2,1.2,8,'',0,0,15,8,pl2));gun.children[1].rotation.x=Math.PI/2;gun.add(cap(1.8,5,'',0,-5,0,pl2));gun.add(cyl(3.2,3.2,7,'',0,5,1,12,S('#9ad4f0',{transparent:true,opacity:.7,roughness:.05})));armR.add(gun);e.gun=gun}
  const wisps=[];const gm=T('gas');for(let i=0;i<4;i++){const w=new THREE.Sprite(new THREE.SpriteMaterial({map:gm,transparent:true,depthWrite:false}));w.scale.set(26,26,1);w.visible=false;g.add(w);wisps.push(w)}
  const wets=[];const dm=new THREE.MeshStandardMaterial({color:'#9ad4f0',roughness:.05,transparent:true,opacity:.75});for(let i=0;i<6;i++){const w=sph(1.6,'',0,0,0,dm,8,6);w.visible=false;g.add(w);wets.push(w)}
  let tag=null;if(!e.sheriff){tag=nameSprite(e);g.add(tag)}
@@ -565,7 +568,7 @@ function syncKid(e,t,dt){
  const v=e.v,g=v.g;const px=g.position.x,pz=g.position.z;g.position.set(e.x,0,e.y);
  const dx=e.x-px,dz=e.y-pz;if(e.sheriff){if(e.faceA!=null)g.rotation.y=lerpA(g.rotation.y,e.faceA,Math.min(1,dt*12))}else if(Math.hypot(dx,dz)>.05)g.rotation.y=lerpA(g.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*10));
  const ph=t*10+e.ph,sw=e.moving?Math.sin(ph)*.55:0;v.legL.rotation.x=sw;v.legR.rotation.x=-sw;
- v.armL.rotation.x=e.sheriff?-1.35:-sw*.7;v.armR.rotation.x=sw*.7;v.armL.rotation.z=e.sheriff?.05:.06;v.armR.rotation.z=-.06;
+ v.armL.rotation.x=-sw*.7;v.armR.rotation.x=e.sheriff?-1.35:sw*.7;v.armL.rotation.z=.06;v.armR.rotation.z=e.sheriff?-.05:-.06;
  v.body.position.y=38+(e.moving?Math.abs(Math.cos(ph))*1.6:Math.sin(t*2+e.ph)*.3);v.body.rotation.y=e.moving?Math.sin(ph)*.06:0;
  v.head.rotation.y=e.moving?0:Math.sin(t*.7+e.ph)*.3;
  v.face.visible=!!e.frozen;v.mouth.visible=!e.frozen;v.hand.visible=!!e.hold;
